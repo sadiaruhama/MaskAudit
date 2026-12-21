@@ -1,4 +1,4 @@
-# MaskAudit notebooks: leakage-safe masked gene prediction in spatial transcriptomics
+#leakage-safe masked gene prediction in spatial transcriptomics
 
 This repository holds the Jupyter notebooks behind the paper's results on masked gene prediction in 10x Visium
 spatial transcriptomics: clear cell renal cell carcinoma (ccRCC) from HEST-1k, an independent ccRCC study
@@ -6,7 +6,7 @@ spatial transcriptomics: clear cell renal cell carcinoma (ccRCC) from HEST-1k, a
 leakage safeguards and its pre-declared decision rules in markdown before any code runs. The small result
 tables the figures are drawn from are in `paper_results/`.
 
-Archived release: DOI to be added after the Zenodo release (`10.5281/zenodo.XXXXXXX`).
+Archived release: DOI to be added after the arXiv release (`000`).
 
 ## Repository layout and run order
 
@@ -176,34 +176,8 @@ Notebooks 15–21 and 37 keep the printed outputs of the runs used for the paper
 22–46 and the figures notebook included here, the outputs were not saved; their results are in `paper_results/`
 and are reproduced by re-running the notebooks. Paths printed in saved outputs are shown as `<BASE_DIR>`.
 
-## `paper_results/`
 
-Small CSV and JSON result tables (plus a few PNG previews) copied from the notebooks' output folders, one folder
-per notebook (for example `stage41_leakage_ablation/`). The figures notebook (`10_figures/make_figures_jbcb.ipynb`)
-reads the original output folders under `HEST_CCRCC_Validation/` first and falls back to `paper_results/`, which it
-expects at `HEST_CCRCC_Validation/paper_results` (set `GLBIO_RESULTS` to point elsewhere). Output folders of
-notebooks 16, 23, 26, 27, 27b–27d, 29 and 30d are not included in `paper_results/`, so a full figure rebuild needs
-those notebooks to have been run.
 
-## Edits made for this release
-
-The notebooks are the versions used for the paper. For the public copy, only the following were changed;
-no analysis logic, protocol rule or result was changed.
-
-- Removed the per-notebook "How to run" cells and the "send back" instructions (notes for the original
-  working process). The "Reading" notes in those end sections are kept; the section is now titled "Output files".
-- Removed notes saying a notebook had so far been tested only on synthetic stand-in data. Those notes were written
-  before the real runs.
-- Reworded approval notes to the date the protocol was fixed ("protocol fixed on 2026-12-07").
-- Notebook 15: removed a helper cell that zipped the QC montages for download.
-- Notebook 16: removed a cell that searched the whole Drive for `.h5ad` files and a duplicate file-finding cell.
-- Notebook 19: removed a Drive-wide file search and a duplicate patch-finding cell; cleared the Hugging Face login output.
-- Notebook 17: cleared a pip dependency-resolver message from the install cell output.
-- Replaced "your model" with "spatial 2-hop Ridge" (the main model) in markdown and in purely printed messages, and
-  reworded three printed working-process messages (notebooks 27c, 41, 43). Where "your model" is a label stored in
-  result tables or used to look rows up (for example `model='your model (19 slides)'` in 30b/30d, the verdict strings
-  in 30–46), it was left unchanged so the code still matches the saved results in `paper_results/`.
-- Replaced hard-coded `/content/drive/MyDrive/...` paths with `BASE_DIR` (one added cell per notebook).
 
 ## Installation
 
