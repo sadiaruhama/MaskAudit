@@ -1,0 +1,19 @@
+# Python 3.13 (the runs recorded Python 3.13.18 on Google Colab).
+# Pinned versions (==) are the ones recorded in the notebooks' saved protocol.json / summary files.
+# Packages without a recorded version carry the lower bounds the notebooks install with.
+numpy==2.4.6
+scipy==1.16.3
+scikit-learn==1.6.1
+pandas==2.2.3
+anndata==0.14.0
+torch==2.14.1            # CUDA 13.0 build on the T4 runtime (2.14.1+cu130); the CPU build also works for CPU notebooks
+torch-geometric>=2.5,<3  # notebooks 18, 24, 27, 27b, 30-30d, 40, 41
+torchvision>=0.17        # notebook 19 (H&E patch features)
+h5py>=3.9
+huggingface-hub>=0.34,<2.0
+hf_xet
+Pillow>=10
+matplotlib
+tqdm
+transformers             # notebook 46 only (CancerSTFormer encoder)
+# Figures notebook (10_figures): the Liberation Sans font (apt package fonts-liberation), installed by the notebook itself.
